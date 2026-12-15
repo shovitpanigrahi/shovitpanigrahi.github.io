@@ -47,8 +47,14 @@ export const sections = [
     lead: "Frameworks, regulations and technologies I've worked with or explored along the way. Each offers a different way of looking at security.",
   },
   {
+    id: "recommendations",
+    label: "06 / Recommendations",
+    title: "In their",
+    accent: "own words.",
+  },
+  {
     id: "contact",
-    label: "06 / Get in touch",
+    label: "07 / Get in touch",
     title: "Enough about me.",
     accent: "Let's talk.",
   },

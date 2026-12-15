@@ -65,7 +65,7 @@ try {
       };
     });
     assert.deepEqual(audit.broken, []);
-    assert.equal(audit.layout.length, 6);
+    assert.equal(audit.layout.length, 7);
     assert.equal(
       new Set(audit.layout.map((r) => JSON.stringify(r))).size,
       1,
@@ -316,6 +316,20 @@ try {
       await areas.last().press("Home");
       assert(
         (await page.innerText("#knowledge-0")).includes("PCI DSS Fundamentals"),
+      );
+      const voices = page.locator(".voices");
+      assert.equal(await voices.locator(".voice-people button").count(), 5);
+      await voices.locator(".voice-more:visible").click();
+      assert(await voices.locator(".long-quote").count());
+      await voices.getByLabel("Next recommendation").click();
+      assert.equal(
+        await voices.locator("strong:visible").innerText(),
+        "Jeyapriya K",
+      );
+      await page.keyboard.press("ArrowLeft");
+      assert.match(
+        await voices.locator("strong:visible").innerText(),
+        /Kenneth/,
       );
       let attempts = 0;
       await page.route("https://api.web3forms.com/**", async (route) => {

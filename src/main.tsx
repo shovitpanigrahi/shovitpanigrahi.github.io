@@ -1,3 +1,4 @@
+import { Recommendations } from "./Recommendations";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { MotionConfig } from "motion/react";
@@ -109,6 +110,9 @@ function App() {
           <Expertise />
         </AnimatedSection>
         <Collections />
+        <AnimatedSection index={5}>
+          <Recommendations />
+        </AnimatedSection>
         <Contact links={cv} />
       </main>
       <footer className="wrap">
