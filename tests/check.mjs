@@ -65,7 +65,7 @@ try {
       };
     });
     assert.deepEqual(audit.broken, []);
-    assert.equal(audit.layout.length, 7);
+    assert.equal(audit.layout.length, 8);
     assert.equal(
       new Set(audit.layout.map((r) => JSON.stringify(r))).size,
       1,
@@ -386,6 +386,53 @@ try {
       );
     }
     await page.close();
+  }
+  for (const width of [375, 1280]) {
+    const reader = await browser.newPage({
+      viewport: { width, height: 850 },
+      reducedMotion: "reduce",
+    });
+    reader.on("pageerror", (e) => errors.push(e.message));
+    await reader.goto(url);
+    await reader.click(".all-posts");
+    await reader.waitForSelector(".catalog");
+    const articles = await reader
+      .locator(".catalog a")
+      .evaluateAll((links) => links.map((a) => a.href));
+    assert(articles.length >= 5);
+    for (const link of articles) {
+      assert(link.startsWith(url + "insights/"));
+      await reader.goto(link);
+      await reader.waitForSelector("article");
+      await reader.evaluate(() =>
+        Promise.all(
+          [...document.images].map((img) => {
+            img.loading = "eager";
+            return img.decode();
+          }),
+        ),
+      );
+      assert(
+        await reader.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      assert.equal(await reader.locator(".more a").count(), 2);
+      assert.equal(await reader.locator(".save").count(), 0);
+      await reader.click("#size");
+      await reader.reload();
+
+      assert.equal(await reader.getAttribute("#size", "aria-pressed"), "true");
+      await reader.click("#size");
+      if (width < 900) await reader.click("summary");
+      await reader.locator("details a").first().click();
+      await reader.waitForURL("**/#part-1");
+      await reader.click("#theme");
+    }
+    await reader.click(".back");
+    await reader.waitForSelector(".catalog");
+    assert.equal(await reader.locator(".catalog .saved").count(), 0);
+    await reader.close();
   }
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(url);

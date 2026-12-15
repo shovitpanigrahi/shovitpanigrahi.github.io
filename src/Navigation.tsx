@@ -13,7 +13,7 @@ import "./navigation.css";
 
 export const brand = (
   <a className="brand" href="#home" aria-label="Shovit Panigrahi — Home">
-    <strong>SP</strong>
+    <strong>Shovit</strong>
     <span aria-hidden="true">.</span>
   </a>
 );
@@ -39,6 +39,7 @@ const destinations = [
     ],
   },
   { id: "certificates", label: "Credentials" },
+  { id: "insights", label: "Insights" },
 ];
 
 export function Navigation({
@@ -303,7 +304,7 @@ export function Navigation({
                   <a
                     className="nav-label"
                     aria-current={active === id ? "location" : undefined}
-                    href={"#" + id}
+                    href={id === "insights" ? "./insights/" : "#" + id}
                   >
                     {content}
                   </a>

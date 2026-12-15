@@ -1,3 +1,5 @@
+import cards from "virtual:insights";
+import "./insights.css";
 import { Recommendations } from "./Recommendations";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -106,6 +108,12 @@ function App() {
         <Collections />
         <AnimatedSection index={5}>
           <Recommendations />
+        </AnimatedSection>
+        <AnimatedSection index={6}>
+          <a className="all-posts" href="./insights/">
+            View all insights ↗
+          </a>
+          <div className="latest" dangerouslySetInnerHTML={{ __html: cards }} />
         </AnimatedSection>
         <Contact />
       </main>

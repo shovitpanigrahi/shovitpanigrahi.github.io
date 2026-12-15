@@ -1,0 +1,167 @@
+#insights {
+  position: relative;
+}
+.all-posts {
+  display: inline-flex;
+  color: var(--accent-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+.latest {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  gap: 0 5%;
+}
+.latest .story-link {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 6%;
+  align-items: center;
+  padding: 24px 0;
+  border-top: var(--line);
+}
+.latest .story-link:first-child {
+  grid-row: span 2;
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.latest .print {
+  overflow: hidden;
+  border-radius: 14px;
+}
+.latest img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.latest .story-link:first-child img {
+  aspect-ratio: 16/9;
+}
+.latest .story-link:first-child .kicker {
+  margin-top: 22px;
+}
+.latest .kicker {
+  font: 600 clamp(0.68rem, 1vw, 0.8rem)/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--accent-primary);
+}
+.latest i {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  margin: 0 10px 3px;
+  background: currentColor;
+}
+.latest h3 {
+  font: 650 clamp(1.22rem, 1.94vw, 1.65rem)/1.19 var(--display);
+  letter-spacing: -0.032em;
+  margin: 12px 0;
+  text-wrap: pretty;
+}
+.latest .story-link:first-child h3 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+.latest p {
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+}
+.latest .story-link:not(:first-child) p {
+  display: none;
+}
+.latest span {
+  color: var(--accent-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.latest a:hover h3 {
+  color: var(--accent-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .latest img,
+  .latest h3 {
+    transition:
+      transform 0.6s var(--ease),
+      color 0.24s;
+  }
+  .latest a:hover img {
+    transform: scale(1.055);
+  }
+}
+@media (min-width: 940px) {
+  #insights > h2 {
+    display: inline-block;
+  }
+  .all-posts {
+    float: right;
+    margin: 35px 0 0;
+  }
+  #insights > small {
+    display: block;
+  }
+}
+@media (max-width: 939px) {
+  .latest {
+    display: block;
+  }
+  .latest .story-link:first-child {
+    margin-bottom: 25px;
+  }
+  .latest .story-link {
+    grid-template-columns: 30% 1fr;
+    gap: 5%;
+  }
+}
+@media (max-width: 480px) {
+  .latest .story-link:not(:first-child) .kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0;
+  }
+  .latest i {
+    margin-inline: 5px;
+  }
+}
+
+.latest [data-story="one-model-five-risks"] {
+  --accent-primary: #b7a6ff;
+  --accent-secondary: #7bcfff;
+}
+.latest [data-story="security-and-innovation"] {
+  --accent-primary: #ffaf72;
+  --accent-secondary: #ff958f;
+}
+.light .latest [data-story="one-model-five-risks"] {
+  --accent-primary: #5e42b0;
+  --accent-secondary: #215caa;
+}
+.light .latest [data-story="security-and-innovation"] {
+  --accent-primary: #9b411c;
+  --accent-secondary: #a92f47;
+}
+.latest .print {
+  box-shadow: 0 14px 42px -30px #05152680;
+  outline: 1px solid #7cd1f730;
+  outline-offset: -1px;
+}
+
+.latest [data-story="cloud-recovery-responsibility"] {
+  --accent-primary: #76ddff;
+  --accent-secondary: #99baff;
+}
+.light .latest [data-story="cloud-recovery-responsibility"] {
+  --accent-primary: #0859a0;
+  --accent-secondary: #3646a1;
+}
+.latest [data-story="the-disaster-after-disaster-recovery"] {
+  --accent-primary: #ffca78;
+  --accent-secondary: #ff9881;
+}
+.light .latest [data-story="the-disaster-after-disaster-recovery"] {
+  --accent-primary: #884307;
+  --accent-secondary: #a43727;
+}

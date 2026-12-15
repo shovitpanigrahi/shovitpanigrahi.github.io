@@ -52,8 +52,14 @@ export const sections = [
     accent: "own words.",
   },
   {
+    id: "insights",
+    label: "07 / Insights",
+    title: "Perspectives on",
+    accent: "Security.",
+  },
+  {
     id: "contact",
-    label: "07 / Get in touch",
+    label: "08 / Get in touch",
     title: "Enough about me.",
     accent: "Let's talk.",
   },
