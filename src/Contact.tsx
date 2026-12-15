@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type FormEvent,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   Mail,
   Send,
@@ -19,7 +13,7 @@ import { sections, linkedin } from "./content";
 import "./contact.css";
 
 const address = "connectshovit@gmail.com";
-export function Contact({ links }: { links: ReactNode }) {
+export function Contact() {
   const [status, setStatus] = useState<
     "ready" | "sending" | "accepted" | "error"
   >("ready");
@@ -121,7 +115,6 @@ export function Contact({ links }: { links: ReactNode }) {
             <MapPin />
             Bengaluru, India
           </div>
-          <div className="actions">{links}</div>
         </div>
         <form
           id="contactForm"

@@ -39,7 +39,6 @@ function CyberNetwork({
   );
 }
 
-const resume = "./assets/resume/Shovit-Panigrahi.pdf";
 type Props = { light: boolean; toggle: () => void };
 const commands = new Map([
   [
@@ -56,12 +55,11 @@ const commands = new Map([
     "IGNOU · M.Sc. Information Security (in progress) · PG Certificate in Cyber Law · PG Diploma in Information Security",
   ],
   ["certifications", cert.map((c) => c.title).join("\n")],
-  ["resume", "Opening résumé (PDF)"],
   ["theme", "Theme switched."],
   ["clear", ""],
   [
     "help",
-    "help whoami about skills experience education certifications certificates resume contact theme clear",
+    "help whoami about skills experience education certifications certificates contact theme clear",
   ],
 ]);
 function Terminal({ toggle }: Pick<Props, "toggle">) {
@@ -71,7 +69,6 @@ function Terminal({ toggle }: Pick<Props, "toggle">) {
   function execute(cmd: string) {
     if (!cmd) return;
     if (cmd === "theme") toggle();
-    if (cmd === "resume") window.open(resume, "_blank", "noopener");
     cursor.current = history.current.push(cmd);
     setLog((old) =>
       cmd === "clear"

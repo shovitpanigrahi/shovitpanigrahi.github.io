@@ -2,7 +2,6 @@ import { Recommendations } from "./Recommendations";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { MotionConfig } from "motion/react";
-import { Download } from "lucide-react";
 import { Expertise } from "./Expertise";
 import { linkedin, sections } from "./content";
 import { Contact } from "./Contact";
@@ -16,11 +15,6 @@ import "./story.css";
 import { Journey } from "./Journey";
 import { Navigation, brand } from "./Navigation";
 
-const cv = (
-  <a className="btn cv" download href="./assets/resume/Shovit-Panigrahi.pdf">
-    <Download /> Download résumé
-  </a>
-);
 const social = (
   <a className="linkedin" href={linkedin}>
     LinkedIn ↗
@@ -113,7 +107,7 @@ function App() {
         <AnimatedSection index={5}>
           <Recommendations />
         </AnimatedSection>
-        <Contact links={cv} />
+        <Contact />
       </main>
       <footer className="wrap">
         <div className="footer-main">

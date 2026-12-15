@@ -9,7 +9,6 @@ export type Credential = {
   issuer?: string;
   issued?: string;
   expires?: string;
-  verify?: string;
 };
 export const sections = [
   {
@@ -321,7 +320,6 @@ export const cert: Credential[] = [
       "Building a foundation in artificial intelligence, machine learning and generative AI.",
     note: "This certification covers AI, machine learning and generative AI on AWS. It connects model selection with responsible use, security and governance.",
     expires: "22 Aug 2029",
-    verify: "https://aws.amazon.com/verification",
   },
   {
     id: "aws-cloud-practitioner",
@@ -334,7 +332,6 @@ export const cert: Credential[] = [
       "Understanding cloud services, security and the shared responsibility model.",
     note: "This certification covers AWS services, cloud costs and security basics. It helps me explain which controls belong to AWS and which belong to the customer.",
     expires: "18 Sep 2029",
-    verify: "https://aws.amazon.com/verification",
   },
   {
     id: "microsoft-sc-900",

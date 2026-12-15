@@ -84,7 +84,7 @@ try {
     console.log(width, stats);
     assert(stats[0] <= width && stats[1] < 90 && !stats[3]);
     assert.equal(await page.locator("header .cv").count(), 0);
-    assert.equal(await page.locator("#contact .cv").count(), 1);
+    assert.equal(await page.locator("#contact .cv").count(), 0);
     const edges = await page
       .locator("#certificates > h2, .cert-summary h3")
       .evaluateAll((elements) =>
@@ -223,21 +223,11 @@ try {
         );
         assert.equal(await page.locator("#domain-panel li").count(), 4);
         assert.equal(await page.locator(".orbit-map text").count(), 0);
-        const links = await page
-          .locator(".domain-credentials a")
-          .evaluateAll((as) => as.map((a) => a.href));
-        assert.deepEqual(
-          links.map((link) => link.split("/").pop()),
-          [
-            ["iso-27001.pdf"],
-            ["iso-31000.pdf"],
-            ["iso-42001.pdf", "aws-ai-practitioner.png"],
-            ["aws-cloud-practitioner.png"],
-            ["iso-22301.pdf"],
-            ["microsoft-sc-900.png"],
-          ][i],
+        assert.equal(await page.locator(".domain-credentials a").count(), 0);
+        assert.equal(
+          await page.locator(".domain-credentials span").count(),
+          i === 2 ? 2 : 1,
         );
-        for (const link of links) assert((await page.request.get(link)).ok());
       }
       await nodes.first().click();
       await nodes.first().press("ArrowRight");
@@ -279,18 +269,7 @@ try {
       );
       for (let i = 0; i < 7; i++) {
         await page.locator(".cert-marks button").nth(i).click();
-        const url = await page
-          .locator(".cert-actions .original")
-          .evaluate((el) => el.href);
-        const file = await page.request.get(url);
-        assert(
-          file.ok() &&
-            /application\/pdf|image\/png/.test(file.headers()["content-type"]),
-        );
-        assert.equal(
-          await page.locator(".cert-actions a").count(),
-          i === 4 || i === 5 ? 2 : 1,
-        );
+        assert.equal(await page.locator(".cert-actions a").count(), 0);
       }
       await page.locator('.cert-sheet[data-distance="0"] img').click();
       await page.click('button[aria-label="Zoom in"]');
@@ -396,10 +375,15 @@ try {
       await page.waitForSelector('#contactForm .send:has-text("Message sent")');
       assert.equal(attempts, 3);
       assert.equal(await page.inputValue("[name=Message]"), "");
-      const pdf = await page.request.get(
-        new URL("./assets/resume/Shovit-Panigrahi.pdf", url).href,
+      assert.equal(
+        await page
+          .locator("a[href*=resume],a[href*=certificates]")
+          .evaluateAll(
+            (links) =>
+              links.filter((a) => a.pathname.includes("/assets/")).length,
+          ),
+        0,
       );
-      assert.equal((await pdf.body()).subarray(0, 4).toString(), "%PDF");
     }
     await page.close();
   }

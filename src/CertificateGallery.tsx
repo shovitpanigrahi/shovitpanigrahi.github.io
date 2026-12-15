@@ -10,7 +10,6 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
-  ExternalLink,
   Maximize2,
   ZoomIn,
   ZoomOut,
@@ -30,28 +29,6 @@ const ratio = (item: Credential) =>
 const image = (item: Credential) => "./assets/certificates/" + item.id + ".png";
 const wrap = (n: number) => ((n % cert.length) + cert.length) % cert.length;
 const num = (n: number) => String(n).padStart(2, "0");
-function Links({ item }: { item: Credential }) {
-  const pdf = item.id.startsWith("iso-");
-  return (
-    <>
-      <a
-        className="original"
-        href={pdf ? image(item).replace(".png", ".pdf") : image(item)}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Open {pdf ? "PDF" : "image"}
-        <ExternalLink aria-hidden />
-      </a>
-      {item.verify && (
-        <a href={item.verify} target="_blank" rel="noopener noreferrer">
-          AWS validation portal
-          <ExternalLink aria-hidden />
-        </a>
-      )}
-    </>
-  );
-}
 type Controls = { index: number; step: (n: number) => void };
 function Arrows({ index, step }: Controls) {
   return (
@@ -242,9 +219,7 @@ function Viewer({
             <ZoomIn />
           </button>
         </div>
-        <div>
-          <Links item={item} />
-        </div>
+        <div></div>
       </div>
       <div className="viewer-note">
         {item.note}
@@ -486,7 +461,6 @@ export function CertificateGallery() {
             <Maximize2 />
             View certificate
           </button>
-          <Links item={item} />
         </div>
       </div>
       {open && (

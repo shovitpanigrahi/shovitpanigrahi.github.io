@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect, type CSSProperties } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import {
-  ArrowUpRight,
   Network,
   Scale,
   BrainCircuit,
@@ -408,21 +407,7 @@ export function Expertise() {
                   </small>
                   {skill.credentials.map((id) => {
                     const item = cert.find((c) => c.id === id)!;
-                    return (
-                      <a
-                        key={id}
-                        href={
-                          "./assets/certificates/" +
-                          id +
-                          (id.startsWith("iso-") ? ".pdf" : ".png")
-                        }
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {item.title}
-                        <ArrowUpRight aria-hidden />
-                      </a>
-                    );
+                    return <span key={id}>{item.title}</span>;
                   })}
                 </div>
               </motion.div>

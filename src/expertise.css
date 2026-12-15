@@ -161,18 +161,12 @@
   font-size: 10px;
   color: var(--text-secondary);
 }
-.domain-credentials a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.domain-credentials span {
+  color: var(--text-primary);
   font: 550 15px/1.45 var(--display);
   padding-block: 4px;
 }
-.domain-credentials svg.lucide {
-  color: var(--accent-primary);
-  width: 16px;
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .expertise[data-seen="true"] .core-rim {
     animation: rotate-orbit 48s linear infinite reverse;
@@ -182,12 +176,6 @@
   }
   .expertise[data-paused="false"] .bearing {
     transition: transform 0.65s var(--ease);
-  }
-  .domain-credentials a svg {
-    transition: transform 0.3s;
-  }
-  .domain-credentials a:hover svg {
-    transform: translate(2px, -2px);
   }
 }
 .primary-node {
