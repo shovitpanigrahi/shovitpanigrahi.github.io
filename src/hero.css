@@ -16,30 +16,10 @@
   max-width: 55ch;
   text-wrap: pretty;
 }
-#home .actions {
-  gap: 10px;
-}
-#home .actions a {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  font-size: 0.875rem;
-  padding: 0 14px;
-}
-#home .actions svg,
 .switch svg {
   width: 17px;
   height: 17px;
   transition: transform 0.3s;
-}
-#home .actions a:not(.primary) svg {
-  transform: rotate(-90deg);
-}
-#home .actions .linkedin {
-  background: none;
-  border-color: transparent;
 }
 .network .node {
   pointer-events: auto;
@@ -82,41 +62,8 @@
   color: var(--accent-primary);
   background: var(--tint);
 }
-@media (prefers-reduced-motion: no-preference) {
-  #home .actions .primary {
-    background-image: linear-gradient(
-      110deg,
-      transparent 35%,
-      #fff6,
-      transparent 65%
-    );
-    background-size: 300% 100%;
-    transition: background-position 0.6s;
-  }
-  #home .actions .primary:hover {
-    background-position: 100% 0;
-  }
-  #home .actions .primary:hover svg {
-    transform: translate(2px, 2px);
-  }
-  #home .actions a:not(.primary):hover svg {
-    transform: translate(2px, -2px) rotate(-90deg);
-  }
-}
+
 @container (max-width:520px) {
-  #home .actions {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 6px;
-  }
-  #home .actions a {
-    padding: 0 3px;
-    font-size: min(0.85rem, 3.85cqi);
-    gap: 3px;
-  }
-  #home .actions .linkedin {
-    grid-column: 1/-1;
-  }
 }
 @media (max-width: 460px) {
   .switch button {

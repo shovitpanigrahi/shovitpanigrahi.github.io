@@ -1,50 +1,10 @@
 import { useConstellations } from "./constellations";
-import {
-  Component,
-  lazy,
-  Suspense,
-  useState,
-  useEffect,
-  useRef,
-  type ReactNode,
-} from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Globe2, TerminalSquare, RotateCcw, Pause, Play } from "lucide-react";
 import { introCopy, transcript, linkedin, cert, skills } from "./content";
-import { MagneticButton } from "./ui";
 
-const Globe = lazy(() => import("./Globe"));
-function Diagram() {
-  return (
-    <svg viewBox="0 0 400 400" className="diagram">
-      <g transform="rotate(-20 200 200)">
-        {[170, 145, 92, 44].map((r) => (
-          <ellipse key={r} cx="200" cy="200" rx={r} ry="170" />
-        ))}
-        {[100, 150, 200, 250, 300].map((y) => (
-          <ellipse
-            key={y}
-            cx="200"
-            cy={y}
-            rx={Math.sqrt(170 ** 2 - (200 - y) ** 2)}
-            ry="22"
-          />
-        ))}
-        <ellipse cx="200" cy="200" rx="209" ry="64" />
-        <circle cx="200" cy="200" r="181" strokeDasharray="1 6" />
-      </g>
-    </svg>
-  );
-}
-class Fallback extends Component<{ children: ReactNode }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? <Diagram /> : this.props.children;
-  }
-}
+import Globe from "./Globe";
 function CyberNetwork({
   light,
   paused,
@@ -54,50 +14,11 @@ function CyberNetwork({
   paused: boolean;
   pause: (v: boolean) => void;
 }) {
-  const holder = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false),
-    [active, setActive] = useState(true);
   const reduced = useReducedMotion();
-  useEffect(() => {
-    const mq = matchMedia("(min-width: 941px) and (pointer:fine)");
-    const check = () =>
-      setReady(
-        !reduced &&
-          mq.matches &&
-          !!document.createElement("canvas").getContext("webgl2"),
-      );
-    check();
-    mq.addEventListener("change", check);
-    let visible = true;
-    const update = () => setActive(visible && !document.hidden);
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    });
-    io.observe(holder.current!);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      io.disconnect();
-      document.removeEventListener("visibilitychange", update);
-      mq.removeEventListener("change", check);
-    };
-  }, [reduced]);
   return (
-    <div className="network" ref={holder}>
+    <div className="network">
       <div className="sphere" aria-hidden>
-        {ready ? (
-          <Fallback>
-            <Suspense fallback={<Diagram />}>
-              <Globe
-                light={light}
-                active={active && !paused}
-                onFail={() => setReady(false)}
-              />
-            </Suspense>
-          </Fallback>
-        ) : (
-          <Diagram />
-        )}
+        <Globe light={light} paused={paused || !!reduced} />
       </div>
       {["Trust", "Governance", "Risk", "Security"].map((t, i) => (
         <a className="node" key={t} href={"#skill" + [0, 1, 7, 6][i]}>
@@ -299,15 +220,6 @@ export function Hero({ light, toggle }: Props) {
           Hey, I'm <span>Shovit Panigrahi.</span>
         </div>
         <p>{introCopy}</p>
-        <div className="actions">
-          <MagneticButton href="#about" variant="primary">
-            Get to know me
-          </MagneticButton>
-          <MagneticButton href={resume}>View résumé</MagneticButton>
-          <MagneticButton href={linkedin} variant="linkedin">
-            LinkedIn
-          </MagneticButton>
-        </div>
       </div>
       <div className="console">
         <div className="switch">

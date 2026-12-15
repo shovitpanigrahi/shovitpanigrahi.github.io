@@ -398,7 +398,17 @@ try {
     hasTouch: true,
   });
   await mobile.goto(url);
-  await mobile.waitForSelector(".diagram");
+  await mobile.waitForSelector(".sphere canvas");
+  const frame = () =>
+    mobile.locator(".sphere canvas").evaluate((c) => c.toDataURL());
+  const before = await frame();
+  await mobile.waitForTimeout(300);
+  assert(before !== (await frame()), "Mobile globe rotates");
+  await mobile.click(".network .pause");
+  await mobile.waitForTimeout(150);
+  const still = await frame();
+  await mobile.waitForTimeout(200);
+  assert(still === (await frame()), "Mobile pause");
   assert(
     !(await mobile.evaluate(() =>
       performance

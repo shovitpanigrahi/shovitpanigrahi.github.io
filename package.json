@@ -9,27 +9,23 @@
     "test": "node tests/check.mjs"
   },
   "dependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "@react-three/fiber": "^9.4.0",
-    "@react-three/drei": "^10.7.0",
-    "three": "^0.182.0",
     "gsap": "^3.14.0",
-    "motion": "^12.23.0",
     "lenis": "^1.3.0",
-    "lucide-react": "^0.562.0"
+    "lucide-react": "^0.562.0",
+    "motion": "^12.23.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "@types/three": "^0.182.0",
     "@vitejs/plugin-react": "^5.1.0",
-    "vite": "^7.3.0",
-    "typescript": "^5.9.0",
-    "@tailwindcss/vite": "^4.1.0",
-    "tailwindcss": "^4.1.0",
-    "playwright-core": "^1.57.0",
     "axe-core": "^4.11.0",
-    "prettier": "^3.7.0"
+    "playwright-core": "^1.57.0",
+    "prettier": "^3.7.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.0"
   }
 }

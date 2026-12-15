@@ -105,7 +105,6 @@ h3 {font-size:1.3125rem;letter-spacing:-.025em;line-height:1.32;font-weight:650;
 #home h3 {font-size:clamp(1.25rem,2vw,1.5625rem);margin-bottom:4px}
 #home p {max-width:510px}
 .actions {flex-wrap:wrap;margin:28px 0;gap:14px}
-#home .actions {margin-bottom:0}
 .linkedin {margin:0 8px;color:var(--accent-secondary)}
 .terminal {background:var(--background-terminal);border:1px solid #38967472;border-radius:15px;box-shadow:0 24px 70px #0002,0 0 45px #39f5a108;overflow:hidden}
 .bar {background:var(--background-card);border-bottom:var(--line);padding:0 16px;height:46px;gap:7px}

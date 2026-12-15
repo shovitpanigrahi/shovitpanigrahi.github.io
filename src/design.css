@@ -403,16 +403,12 @@ footer.wrap:before {
   position: absolute;
   inset: 0;
   margin: auto;
-  filter: drop-shadow(0 14px 32px #16cfa526);
 }
-.diagram {
-  height: 100%;
+.sphere canvas {
+  display: block;
   width: 100%;
-  stroke-width: 1;
-  fill: none;
-}
-.diagram ellipse:first-child {
-  fill: var(--tint);
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
 }
 .network .node {
   font: 500 0.76rem/1.5 var(--mono);
@@ -455,11 +451,7 @@ footer.wrap:before {
   width: 42px;
   border-radius: 50%;
 }
-@media (max-width: 940px), (pointer: coarse) {
-  .network .pause {
-    display: none;
-  }
-}
+
 .name span {
   color: inherit;
 }
@@ -550,7 +542,8 @@ aside {
     padding: 4px 6px;
   }
   .network button {
-    bottom: -15px;
+    bottom: 0;
+    right: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

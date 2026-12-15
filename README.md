@@ -1,6 +1,6 @@
 # Shovit Panigrahi | Cybersecurity portfolio
 
-React 19, Vite, TypeScript and Tailwind CSS utilities. GSAP ScrollTrigger runs section entrances. Motion handles interactive controls and transitions. Lenis uses the GSAP ticker on supported desktops. Lucide supplies icons. Three.js, React Three Fiber and Drei load separately for the interactive globe.
+React 19, Vite, TypeScript and Tailwind CSS utilities. GSAP ScrollTrigger runs section entrances. Motion handles interactive controls and transitions. Lenis uses the GSAP ticker on supported desktops. Lucide supplies icons. Canvas 2D renders the rotating network.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ Run `npm.cmd ci` on a new checkout. The current workspace already has dependenci
 ## Editing
 
 - src/content.ts holds section labels, transcript, roles, expertise, credentials and frameworks. Maintain the corresponding no-JavaScript snapshot in index.html when changing content. That file also holds social metadata, JSON-LD and the production CSP.
-- src/main.tsx assembles the page and manages the theme, About Me and footer. src/Hero.tsx holds the hero copy, local command terminal, motion controls and SVG fallback. src/Globe.tsx is the lazy WebGL scene. src/constellations.ts controls the separated, pointer-responsive particles.
+- src/main.tsx assembles the page and manages the theme, About Me and footer. src/Hero.tsx holds the hero copy, local command terminal, motion controls and network links. src/Globe.tsx projects the sphere onto a canvas. src/constellations.ts controls the separated, pointer-responsive particles.
 - src/Collections.tsx groups the certificate gallery and knowledge explorer. src/ui.tsx contains the shared section and button components. src/animations.ts coordinates animation cleanup, scroll triggers and desktop smoothing.
 - src/style.css contains the original theme tokens, typography, navigation and fallback styles. src/design.css adds the React layout, Tailwind utilities and interaction styles.
 - Add genuine scans in public/assets/certificates using the exact credential id and .png. ISO entries also use a matching .pdf. Edit short, title, category, summary and note in src/content.ts. Update the no-script gallery in index.html too. Rebuild after changes. Optional fields include issuer, issued, expires and verify. Supply only genuine HTTPS verification URLs. Check every image and original document before publishing.
@@ -43,5 +43,5 @@ Web3Forms routes messages to the inbox linked to the form access key. Send a tes
 
 The production meta CSP restricts scripts to same origin and permits inline styles for animation. The local Vite development server omits this meta tag for React Refresh. GitHub Pages cannot set arbitrary HTTP headers through this project. Header-only policies such as frame-ancestors require a suitable host or proxy.
 
-Reduced motion, small screens and unavailable WebGL use a static diagram. The globe pauses offscreen. Automated accessibility checks cover a subset of WCAG and cannot certify conformance.
+The same Canvas globe runs on desktop and mobile. Reduced motion keeps the globe still. The globe pauses offscreen. Automated accessibility checks cover a subset of WCAG and cannot certify conformance.
 

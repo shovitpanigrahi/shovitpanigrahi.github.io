@@ -16,8 +16,7 @@ export function useStory() {
           y: 22,
           autoAlpha: 0,
           stagger: 0.065,
-        })
-        .from(".console", { opacity: 0, scale: 0.97 }, 0.18);
+        });
       gsap.utils
         .toArray<HTMLElement>("main section:not(#home)")
         .forEach((el) => {
