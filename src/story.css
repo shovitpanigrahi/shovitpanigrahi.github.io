@@ -1,0 +1,81 @@
+#about {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: start;
+  gap: clamp(42px, 6vw, 90px);
+  font-size: clamp(1rem, 1.24vw, 1.125rem);
+  line-height: 1.76;
+  letter-spacing: -0.008em;
+}
+#about p {
+  margin: 0;
+  text-wrap: pretty;
+}
+#about .story-opening p:first-of-type,
+#about .story-body p:not(.story-belief) {
+  text-align: justify;
+  text-align-last: start;
+  text-justify: inter-word;
+  hyphens: auto;
+  hyphenate-limit-chars: 8 4 3;
+  font-kerning: normal;
+}
+.story-opening small {
+  display: block;
+  line-height: 1.6rem;
+}
+#about p + p {
+  margin-top: 1.2em;
+}
+
+.story-opening h2 span {
+  display: block;
+}
+#about .story-opening p:last-child {
+  color: var(--text-primary);
+  font: 550 clamp(1.2rem, 1.55vw, 1.42rem)/1.4 var(--display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.story-body strong {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+#about .story-belief {
+  position: relative;
+  padding-left: clamp(18px, 2vw, 30px);
+  margin: 1.22em 0;
+  text-wrap: balance;
+  font: 550 clamp(1.35rem, 1.95vw, 1.72rem)/1.36 var(--display);
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+.story-belief:before {
+  content: "";
+  position: absolute;
+  inset: 0.18em auto 0.18em 0;
+  width: 3px;
+  background: linear-gradient(var(--accent-primary), var(--accent-secondary));
+  border-radius: 3px;
+}
+.story-belief em {
+  font-style: normal;
+  color: var(--accent-primary);
+}
+@media (min-width: 901px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .story-opening {
+    position: sticky;
+    top: 120px;
+  }
+}
+@media (max-width: 900px) {
+  #about {
+    grid-template-columns: 1fr;
+    gap: 1.35em;
+    justify-items: start;
+  }
+  #about > div:not(.rule) {
+    max-width: 68ch;
+    width: 100%;
+  }
+}

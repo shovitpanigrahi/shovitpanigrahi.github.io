@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<defs><linearGradient id="mint"><stop stop-color="#39f5a1"/><stop offset="1" stop-color="#45dfff"/></linearGradient></defs>
+<rect width="48" height="48" rx="12" fill="#0b1520"/>
+<text x="4" y="33" font-family="Georgia,serif" font-size="27" font-weight="700" letter-spacing="-1.5" fill="url(#mint)">SP</text>
+<circle cx="41" cy="30.5" r="2.8" fill="#39f5a1"/>
+</svg>

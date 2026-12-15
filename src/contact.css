@@ -1,0 +1,322 @@
+#contact .contact-layout {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: clamp(30px, 5vw, 74px);
+}
+.contact-info h2 {
+  max-width: 17ch;
+}
+.contact-info p {
+  max-width: 45ch;
+  font-size: 1.0625rem;
+  margin-bottom: 30px;
+}
+.contact-info .actions {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: var(--line);
+  gap: 24px;
+}
+.contact-info .linkedin {
+  margin: 0;
+}
+.direct,
+.city,
+#contactForm h3,
+.recovery {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.direct {
+  font-weight: 550;
+  width: fit-content;
+}
+.direct svg:last-child {
+  width: 15px;
+}
+.city {
+  margin-top: 14px;
+}
+.contact-info svg.lucide,
+#contactForm h3 svg.lucide {
+  color: var(--accent-primary);
+}
+#contactForm {
+  display: grid;
+  gap: 20px;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(20px, 2.6vw, 36px);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0%, var(--tint), transparent 48%),
+    var(--background-card);
+  border: 1px solid
+    color-mix(in srgb, var(--accent-primary) 19%, var(--border-primary));
+  box-shadow: 0 24px 70px -44px #0006;
+  container-type: inline-size;
+}
+#contactForm h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  letter-spacing: -0.035em;
+}
+#contactForm h3 svg.lucide {
+  height: 24px;
+  width: 24px;
+}
+.paired {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+#contactForm label {
+  display: block;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 550;
+}
+#contactForm input,
+#contactForm textarea {
+  font:
+    400 1rem/1.5 Inter,
+    sans-serif;
+  display: block;
+  margin: 7px 0 0;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--background-secondary);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+#contactForm textarea {
+  resize: vertical;
+  min-height: 128px;
+}
+#contactForm :is(input, textarea)::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+  font-size: 0.92rem;
+}
+#contactForm :is(input, textarea):focus {
+  border-color: var(--accent-primary);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 4px var(--tint);
+}
+#contactForm :is(input, textarea):user-invalid {
+  border-color: var(--error);
+}
+#contactForm .with-icon {
+  display: block;
+  position: relative;
+}
+#contactForm .with-icon input {
+  padding-left: 42px;
+}
+.with-icon svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+.with-icon:focus-within svg {
+  color: var(--accent-primary);
+}
+.message-label span {
+  float: right;
+  font: 400 0.75rem/2 var(--mono);
+  color: var(--text-secondary);
+}
+#contactForm .send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  min-height: 52px;
+  border-radius: 11px;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: #061c1a;
+  background: linear-gradient(105deg, #39f5a1, #50ebcf, #4bdfff) 0 0/145% 100%;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.3s,
+    background-position 0.55s;
+}
+.light #contactForm .send {
+  color: white;
+  background-image: var(--ink);
+}
+#contactForm .send svg {
+  stroke: currentColor;
+  stroke-width: 2.2;
+  transition: transform 0.35s var(--ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #contactForm .send:hover:enabled {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -9px
+      color-mix(in srgb, var(--accent-primary) 48%, transparent);
+  }
+  .send:hover:enabled svg {
+    transform: translate(4px, -3px) rotate(7deg);
+  }
+  #contactForm .send:active:enabled {
+    transform: translateY(0);
+  }
+}
+#contactForm output {
+  margin: 0;
+  font-size: 0.9rem;
+}
+#contactForm output:empty {
+  display: none;
+}
+.recovery {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+#contactForm .sent-status {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.send .sent-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+}
+.send .sent-label svg {
+  width: 26px;
+  height: 26px;
+  color: inherit;
+}
+.send .plane,
+.send .flight {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .send .flight,
+  .send .plane {
+    display: block;
+    position: absolute;
+    color: inherit;
+    opacity: 0;
+  }
+  .send .flight {
+    width: min(300px, 100%);
+    height: 52px;
+    animation: mail-trail 0.82s ease-out;
+  }
+  .send .plane {
+    width: 22px;
+    height: 22px;
+    animation: mail-flight 0.76s ease-in-out;
+  }
+  .sent-label {
+    animation: mail-arrive 0.42s 0.72s cubic-bezier(0.2, 0.85, 0.35, 1.4) both;
+  }
+  .sent-label path {
+    stroke-dasharray: 1;
+    animation: mail-check 0.32s 0.98s ease-out both;
+  }
+  @keyframes mail-flight {
+    0% {
+      opacity: 0;
+      transform: translate(-145px, 13px) rotate(14deg);
+    }
+    24% {
+      opacity: 1;
+      transform: translate(-90px, -7px) rotate(43deg);
+    }
+    58% {
+      opacity: 1;
+      transform: translate(6px, 9px) rotate(55deg);
+    }
+    82% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(152px, -38px) rotate(9deg) scale(0.7);
+    }
+  }
+  @keyframes mail-trail {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    45% {
+      opacity: 0.58;
+    }
+    100% {
+      clip-path: inset(0 0 0 100%);
+      stroke-dashoffset: -24;
+    }
+  }
+  @keyframes mail-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(15px) scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes mail-check {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@container (max-width:485px) {
+  .paired {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+@media (max-width: 940px) {
+  #contact .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .contact-info .actions {
+    margin-bottom: 0;
+  }
+  .contact-info p {
+    max-width: 60ch;
+  }
+}
+@media (max-width: 400px) {
+  .direct {
+    gap: 7px;
+    font-size: 0.88rem;
+  }
+  .contact-info .actions {
+    gap: 14px;
+  }
+  #contactForm {
+    padding: 16px;
+    gap: 16px;
+  }
+  #contactForm h3 {
+    font-size: 1.21rem;
+  }
+}

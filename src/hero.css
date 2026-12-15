@@ -1,0 +1,135 @@
+@media (min-width: 941px) {
+  #home {
+    grid-template-columns: 1.17fr 1fr;
+    gap: 4%;
+  }
+}
+.intro h1 {
+  font-size: min(9.85cqi, 4.3rem);
+  line-height: 1.09;
+  margin-block: 0 0.5em;
+}
+.intro .name {
+  margin-bottom: 12px;
+}
+#home .intro p {
+  max-width: 55ch;
+  text-wrap: pretty;
+}
+#home .actions {
+  gap: 10px;
+}
+#home .actions a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.875rem;
+  padding: 0 14px;
+}
+#home .actions svg,
+.switch svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.3s;
+}
+#home .actions a:not(.primary) svg {
+  transform: rotate(-90deg);
+}
+#home .actions .linkedin {
+  background: none;
+  border-color: transparent;
+}
+.network .node {
+  pointer-events: auto;
+  transition: border-color 0.25s;
+}
+.network .node:is(:hover, :focus-visible) {
+  border-color: var(--accent-primary);
+  z-index: 1;
+}
+.node em {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: max-content;
+  max-width: 160px;
+  padding: 9px;
+  border-radius: 9px;
+  border: var(--line);
+  background: var(--background-secondary);
+  font-style: normal;
+}
+.node:nth-of-type(even) em {
+  left: auto;
+  right: 0;
+}
+.node:is(:hover, :focus-visible) em {
+  display: block;
+}
+.suggest {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  padding: 10px 0;
+  border-top: var(--line);
+}
+.suggest button {
+  font: 500 clamp(10px, 2.8vw, 12px) var(--mono);
+  padding: 6px;
+  color: var(--accent-primary);
+  background: var(--tint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #home .actions .primary {
+    background-image: linear-gradient(
+      110deg,
+      transparent 35%,
+      #fff6,
+      transparent 65%
+    );
+    background-size: 300% 100%;
+    transition: background-position 0.6s;
+  }
+  #home .actions .primary:hover {
+    background-position: 100% 0;
+  }
+  #home .actions .primary:hover svg {
+    transform: translate(2px, 2px);
+  }
+  #home .actions a:not(.primary):hover svg {
+    transform: translate(2px, -2px) rotate(-90deg);
+  }
+}
+@container (max-width:520px) {
+  #home .actions {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 6px;
+  }
+  #home .actions a {
+    padding: 0 3px;
+    font-size: min(0.85rem, 3.85cqi);
+    gap: 3px;
+  }
+  #home .actions .linkedin {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 460px) {
+  .switch button {
+    padding: 8px 7px;
+    gap: 4px;
+  }
+  .switch svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .switch svg {
+    display: none;
+  }
+}
