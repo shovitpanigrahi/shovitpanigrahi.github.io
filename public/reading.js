@@ -18,6 +18,47 @@ addEventListener("DOMContentLoaded", () => {
       localStorage.theme = light ? "light" : "dark";
     } catch {}
   };
+  const topics = document.querySelector(".topics");
+  if (topics) {
+    const note = document.querySelector(".writing");
+    if (location.hash === "#" + note.id) note.open = true;
+    const cards = [...document.querySelectorAll(".catalog .story-link")];
+    const buttons = [...topics.querySelectorAll("button")];
+    function filter(topic) {
+      for (const button of buttons)
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.topic === topic),
+        );
+      const shown = cards.filter(
+        (card) => !topic || card.dataset.topic === topic,
+      );
+      for (const card of cards) {
+        card.hidden = !shown.includes(card);
+        card.classList.toggle(
+          "featured",
+          shown.length % 2 === 1 && card === shown[0],
+        );
+      }
+      topics.querySelector("[role=status]").textContent =
+        shown.length === 1 ? "1 article" : shown.length + " articles";
+    }
+    for (const button of buttons)
+      button.onclick = () => {
+        const url = new URL(location.href);
+        const topic = button.dataset.topic;
+        if (topic) url.searchParams.set("topic", topic);
+        else url.searchParams.delete("topic");
+        url.hash = "";
+        history.replaceState(null, "", url);
+        filter(topic);
+      };
+    const initial = new URLSearchParams(location.search).get("topic");
+    filter(
+      buttons.find((b) => b.dataset.topic === initial)?.dataset.topic || "",
+    );
+    topics.hidden = false;
+  }
   const article = document.querySelector("article");
   if (!article) return;
   const size = document.querySelector("#size");

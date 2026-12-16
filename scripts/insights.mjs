@@ -1,5 +1,21 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { cover } from "./covers.mjs";
+import { writing } from "./writing.mjs";
+const topics = new Map([
+  ["Security governance", "Governance & Risk"],
+  ["Third-party risk", "Governance & Risk"],
+  ["Regulatory compliance", "Audit & Assurance"],
+  ["AI governance", "AI Governance"],
+  ["Business resilience", "Resilience"],
+  ["Cloud resilience", "Resilience"],
+]);
+function filters(posts) {
+  const names = [...new Set(posts.map((p) => p.topic))].sort();
+  return `<div hidden class="topics" role="group" aria-label="Filter insights by topic">
+    <button aria-pressed="true" data-topic="">All insights</button>
+    ${names.map((name) => `<button aria-pressed="false" data-topic="${name}">${name}</button>`).join("")}
+    <span role="status"></span></div>`;
+}
 const esc = (s) =>
   s
     .replaceAll("&", "&amp;")
@@ -9,6 +25,22 @@ const esc = (s) =>
 const relative = (html, prefix) =>
   html.replace(/(href|src)="\//g, '$1="' + prefix);
 const base = "https://shovitpanigrahi.github.io";
+function table(block) {
+  const [head, divider, ...rows] = block.split("\n").map((row) =>
+    row
+      .trim()
+      .slice(1, -1)
+      .split("|")
+      .map((cell) => cell.trim()),
+  );
+  if (
+    !divider?.every((cell) => /^---+$/.test(cell)) ||
+    !rows.length ||
+    rows.some((row) => row.length !== head.length)
+  )
+    throw Error("Invalid table: " + head[0]);
+  return `<div class="comparison" tabindex="0" role="region" aria-label="${head.join(" / ")}"><table><thead><tr>${head.map((cell) => `<th scope="col">${cell}</th>`).join("")}</tr></thead><tbody>${rows.map(([first, ...cells]) => `<tr><th scope="row">${first}</th>${cells.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
 function read(file) {
   const slug = file.replace(/^\d+-/, "").slice(0, -3);
   const [heading, deck, meta, ...blocks] = readFileSync(
@@ -26,6 +58,7 @@ function read(file) {
   const body = blocks
     .map((line) => {
       const s = esc(line).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      if (s.startsWith("|")) return table(s);
       if (s.startsWith("## ")) {
         const label = s.slice(3),
           id = "part-" + (toc.length + 1);
@@ -60,6 +93,7 @@ function read(file) {
     title: esc(heading.slice(2)),
     deck: esc(deck),
     category: esc(category),
+    topic: esc(topics.get(category) ?? category),
     series: series ? esc(series) : "",
     minutes: Math.ceil(blocks.join(" ").split(/\s+/).length / 210),
     body,
@@ -76,7 +110,7 @@ function illustration(p) {
 }
 function card(p) {
   return (
-    '<a class="story-link" data-story="' +
+    `<a class="story-link" data-topic="${p.topic}" data-story="` +
     p.slug +
     '" href="' +
     p.url +
@@ -115,14 +149,17 @@ function page(posts, p) {
       p.toc +
       '</details><div class="tools"><button class="copy">Copy link</button></div></nav><article>' +
       p.body +
-      '<div class="finish" aria-hidden="true">✦</div></article></div><h2 class="related">Keep reading.</h2><div class="more">' +
+      '<div class="finish" aria-hidden="true">✦</div><a class="writing-link" href="/insights/#behind-the-insights">Behind the Insights · How I use AI ↗</a></article></div><h2 class="related">Keep reading.</h2><div class="more">' +
       posts
         .filter((x) => x !== p)
         .slice(0, 2)
         .map(card)
         .join("") +
       "</div>"
-    : '<header class="library"><div class="kicker">Shovit / Insights</div><h1>Perspectives on <em>security.</em></h1></header><div class="catalog">' +
+    : '<header class="library"><div class="kicker">Shovit / Insights</div><h1>Perspectives on <em>security.</em></h1></header>' +
+      writing +
+      filters(posts) +
+      '<div class="catalog">' +
       posts.map(card).join("") +
       "</div>";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Shovit Panigrahi</title><meta name="description" content="${desc}"><link rel="canonical" href="${base + url}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${base + url}"><meta property="og:type" content="${p ? "article" : "website"}"><link rel="icon" href="/assets/icons/sp.svg"><link rel="stylesheet" href="/reading.css"><script src="/reading.js"></script></head><body id="top" data-story="${p?.slug || ""}"><div class="mast"><div><a class="logo" href="/">Shovit.</a><a href="/">Portfolio</a><a href="/insights/">Insights</a>${p ? '<button id="size" aria-pressed="false" aria-label="Larger article text" title="Larger text">Aa</button>' : ""}<button id="theme" aria-label="Switch colour theme"></button></div><div class="progress"></div></div><main>${contents}</main><footer><a href="/">Shovit.</a><a href="#top">Back to top ↑</a></footer></body></html>`;

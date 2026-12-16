@@ -11,13 +11,19 @@ export function cover(slug) {
             ? 3
             : slug === "the-disaster-after-disaster-recovery"
               ? 4
-              : slug.length % 3;
+              : slug === "purchase-order-assurance"
+                ? 5
+                : slug === "regulatory-gap-assessment"
+                  ? 6
+                  : slug.length % 3;
   const [a, b] = [
     ["#4effbc", "#09c8fc"],
     ["#8bbcff", "#be8aff"],
     ["#ffb261", "#ff7671"],
     ["#74e6ff", "#518cff"],
     ["#ffdd83", "#ff8467"],
+    ["#58f6c8", "#43abff"],
+    ["#e1afff", "#61d5ff"],
   ][kind];
   const art = [
     () => `<circle r="211" stroke-dasharray="1 7"/>${repeat(60, (i) => `<path transform="rotate(${6 * i})" d="M0 -193V-${i % 5 ? 185 : 170}" stroke-width="${i % 5 ? 1 : 3}"/>`)}
@@ -31,6 +37,14 @@ export function cover(slug) {
       `<g stroke-width="1.6">${repeat(5, (i) => `<g transform="translate(0 ${i * 44 - 84})"><path fill="#081b32" fill-opacity=".86" d="M-182 0 0 -66 182 0 0 66Z"/>${repeat(7, (j) => `<path opacity=".42" d="M${-159 + j * 22} ${-8 - j * 8}l182 66"/>`)}<circle cx="182" r="4" fill="white"/></g>`)}<path stroke-dasharray="4 6" d="M-182 -84V92M182 -84V92M0 -152V166"/><circle cy="-151" r="6" fill="white"/></g>`,
     () =>
       `<g>${repeat(4, (i) => `<circle r="${90 + i * 30}" stroke-width="13" opacity=".15"/><circle r="${90 + i * 30}" stroke-width="13" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="${[33, 50, 58, 97][i]} 100"/>`)}<path d="M-260 0H-48l19 -28 24 69 23 -98 24 57H260" stroke="white" stroke-width="3"/><circle r="6" cx="260" fill="white"/></g>`,
+    () =>
+      repeat(
+        5,
+        (i) =>
+          `<g transform="translate(${(i - 2) * 41} ${(2 - i) * 20}) skewY(14)"><rect x="-98" y="-125" width="196" height="250" rx="12" fill="#081927" stroke-width="2"/><path d="M-65 -78H52M-65 -48H26M-65 -18H64M-65 12H-8"/><circle cx="44" cy="65" r="32"/><path d="M28 65l12 12 22-26" stroke="#efffff" stroke-width="4"/></g>`,
+      ),
+    () =>
+      `<g transform="rotate(-22)">${repeat(11, (i) => `<g transform="translate(${(i - 5) * 30} 0)"><path d="M0 -185V${-16 - Math.abs(6 - i) * 12}M0 185V${16 + Math.abs(6 - i) * 12}" stroke-width="14" stroke-linecap="round" opacity=".65"/></g>`)}<path d="M-218 0H218" stroke="white" stroke-dasharray="4 7"/><circle cx="30" r="10" fill="#fff"/></g>`,
   ][kind]();
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs>
  <radialGradient id="bg"><stop stop-color="${b}" stop-opacity=".23"/><stop offset="1" stop-color="#05111e" stop-opacity="0"/></radialGradient>
