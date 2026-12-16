@@ -52,44 +52,56 @@ export function cover(slug) {
 }
 
 function purchaseOrder() {
-  const bars = (changed) =>
-    repeat(5, (group) => {
-      const mismatch = changed && group === 2;
-      const color = ["#58f6c8", "#52e8d7", "#4adbe8", "#46c4fa", "#43abff"][
-        group
-      ];
-      const widths = mismatch ? [11, 3, 9, 4, 3, 12] : [3, 8, 4, 9, 3, 6, 4, 8];
-      return `<g transform="translate(${group * 90 - 180} 0)" stroke="${mismatch ? "#ffbc70" : color}">
-      ${repeat(widths.length, (i) => `<path d="M${(i - (widths.length - 1) / 2) * (mismatch ? 14 : 10)} 17v${i % 3 === 0 ? 112 : 100}" stroke-width="${widths[(i + group) % widths.length]}"/>`)}
-    </g>`;
-    });
-  return `<g transform="rotate(-10)">
-    <g transform="scale(1 -1)" opacity=".72">${bars(false)}</g>${bars(true)}
-    <path d="M-250-105v-52h52M198-157h52v52M250 105v52h-52M-198 157h-52v-52" stroke-width="3"/>
-    <path d="M-302 0H-48L-25-27 0 32 25-27 48 0H302" stroke="#f3ffff" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M-43 137v12h86v-12" stroke="#ffbc70" stroke-width="4"/>
-    <circle cx="-302" r="6" fill="white"/><circle cx="302" r="6" fill="white"/>
+  const sphere = (
+    x,
+    colour,
+    angle,
+  ) => `<g transform="translate(${x} 0)" stroke="${colour}">
+    <circle r="154" stroke-width="2.6"/>
+    <g transform="rotate(${angle})"><use href="#mesh" class="${x < 0 ? "left" : "right"}"/></g>
+    <circle r="6" fill="white"/>
   </g>`;
+  return `<defs>
+    <g id="mesh" opacity=".74">
+      ${repeat(18, (i) => `<ellipse rx="${(154 * Math.sin(((i + 1) * Math.PI) / 38)).toFixed(1)}" ry="154"/>`)}
+      ${repeat(15, (i) => `<path d="M-154 0H154" opacity=".44" transform="rotate(${12 * i})"/>`)}
+    </g>
+    <clipPath id="lens"><circle cx="92" r="154"/></clipPath>
+  </defs>
+  <g transform="rotate(-16)">
+    ${sphere(-92, "#39f5b9", 29)}${sphere(92, "#36cfff", -29)}
+    <g clip-path="url(#lens)"><circle cx="-92" r="154" fill="#feac42" fill-opacity=".3"/></g>
+    <path d="M0-123.5A154 154 0 0 1 0 123.5A154 154 0 0 1 0-123.5Z" stroke="#ffc479" stroke-width="3"/>
+    ${repeat(2, (i) => `<circle cy="${i ? 123.5 : -123.5}" r="7" fill="white" stroke="#ffc479"/>`)}
+  </g>
+  <style>@media(prefers-reduced-motion:no-preference){.left,.right{animation:orbit 60s linear infinite}.right{animation-direction:reverse}}</style>`;
 }
 function regulatoryRoadmap() {
-  return `<g transform="rotate(-20)" stroke-linejoin="round">
-    ${repeat(
-      2,
-      (side) => `<g transform="scale(${side ? -1 : 1} 1)">
-      ${repeat(18, (i) => `<path d="M-600 ${i * 12 - 102}H-180L-142 ${i * 12 - 85}" opacity="${0.18 + i * 0.031}"/>`)}
-      ${repeat(12, (i) => `<path d="M${-180 - i * 26} -102v204" opacity=".32"/>`)}
-      ${repeat(9, (i) => `<path d="M-600 ${102 + i * 9}H-180l38 17" opacity="${0.52 - i * 0.055}"/>`)}<path d="M-142-85V191M-142 119l-38-17H-600" stroke-width="2"/>
-    </g>`,
-    )}
-    ${repeat(
-      6,
-      (i) => `<g transform="translate(${(i - 2.5) * 47} 0)">
-      <path d="M-19 39v12h38V39" fill="#1c3755"/>
-      <rect x="-19" y="-39" width="38" height="78" rx="3" fill="#112337" stroke-width="2"/>
-      <rect x="-19" y="-39" width="38" height="78" rx="3" fill="${["#ddafff", "#cbafff", "#b5baff", "#92d2ff", "#71ddff", "#58eaff"][i]}" opacity="${0.18 + i * 0.12}"/>
-    </g>`,
-    )}
-    <path d="M-270 0H270l-21-16m21 16-21 16" stroke="white" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="-270" r="7" fill="white"/>
-  </g>`;
+  return `<g transform="rotate(-42)">
+    ${repeat(6, (i) => {
+      const r = 48 + i * 29,
+        angle = [-108, 74, -64, 125, -144, 45][i];
+      const color = [
+        "#e6bcff",
+        "#cf97ff",
+        "#b384ff",
+        "#8d94ff",
+        "#69baff",
+        "#51deff",
+      ][i];
+      return `<g stroke="${color}">
+        <circle r="${r}" opacity=".2"/>
+        <g class="band" style="--angle:${angle}deg" transform="rotate(${angle})">
+          <g transform="rotate(13)">
+            <circle r="${r}" pathLength="360" stroke-dasharray="334 26" stroke-width="5"/>
+            <circle r="${r + 7}" pathLength="360" stroke-dasharray="334 26" opacity=".65"/>
+            <circle cx="${r}" r="4.6" fill="white"/>
+          </g>
+        </g></g>`;
+    })}
+    <path d="M0 0H221" stroke="#aabaff" stroke-width="14" opacity=".2"/>
+    <path d="M0 0H221" stroke="white" stroke-width="3"/>
+    <circle r="13" fill="#e8cbff"/><circle cx="221" r="8" fill="white"/>
+  </g>
+  <style>@media(prefers-reduced-motion:no-preference){.band{animation:align 16s ease-in-out infinite}@keyframes align{0%,100%{transform:rotate(var(--angle))}45%,55%{transform:rotate(0deg)}}}</style>`;
 }
