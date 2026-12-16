@@ -1,5 +1,7 @@
 # Publishing an Insight
 
+Each new slug automatically gets a geometric cover and matching light and dark accents across the homepage, library and reader. Keep the slug stable to retain the design. For a bespoke illustration, register the palette and artwork in `scripts/covers.mjs`. Return only the static central geometry. The shared frame supplies the grid, corner marks and single 22-second orbit, which pauses for reduced motion.
+
 Add one UTF-8 file such as `04-a-new-question.md` here. The number controls display order, highest first. The remaining lowercase words become the permanent URL, e.g. `/insights/a-new-question/`. Keep each slug unique. Keep unpublished work outside this public repository.
 
 Use this plain-text Markdown subset. Leave one blank line between every block, including list items. The first three blocks are required. The series after the pipe is optional.

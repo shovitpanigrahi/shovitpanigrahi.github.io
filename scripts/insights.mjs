@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { cover } from "./covers.mjs";
+import { cover, edition } from "./covers.mjs";
 import { writing } from "./writing.mjs";
 const topics = new Map([
   ["Security governance", "Governance & Risk"],
@@ -90,6 +90,7 @@ function read(file) {
     .replaceAll("</ul>\n<ul>", "\n");
   return {
     slug,
+    style: edition(slug).style,
     title: esc(heading.slice(2)),
     deck: esc(deck),
     category: esc(category),
@@ -110,7 +111,7 @@ function illustration(p) {
 }
 function card(p) {
   return (
-    `<a class="story-link" data-topic="${p.topic}" data-story="` +
+    `<a class="story-link" style="${p.style}" data-topic="${p.topic}" data-story="` +
     p.slug +
     '" href="' +
     p.url +
@@ -162,7 +163,7 @@ function page(posts, p) {
       '<div class="catalog">' +
       posts.map(card).join("") +
       "</div>";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Shovit Panigrahi</title><meta name="description" content="${desc}"><link rel="canonical" href="${base + url}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${base + url}"><meta property="og:type" content="${p ? "article" : "website"}"><link rel="icon" href="/assets/icons/sp.svg"><link rel="stylesheet" href="/reading.css"><script src="/reading.js"></script></head><body id="top" data-story="${p?.slug || ""}"><div class="mast"><div><a class="logo" href="/">Shovit.</a><a href="/">Portfolio</a><a href="/insights/">Insights</a>${p ? '<button id="size" aria-pressed="false" aria-label="Larger article text" title="Larger text">Aa</button>' : ""}<button id="theme" aria-label="Switch colour theme"></button></div><div class="progress"></div></div><main>${contents}</main><footer><a href="/">Shovit.</a><a href="#top">Back to top ↑</a></footer></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Shovit Panigrahi</title><meta name="description" content="${desc}"><link rel="canonical" href="${base + url}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${base + url}"><meta property="og:type" content="${p ? "article" : "website"}"><link rel="icon" href="/assets/icons/sp.svg"><link rel="stylesheet" href="/reading.css"><script src="/reading.js"></script></head><body id="top" style="${p?.style || ""}" data-story="${p?.slug || ""}"><div class="mast"><div><a class="logo" href="/">Shovit.</a><a href="/">Portfolio</a><a href="/insights/">Insights</a>${p ? '<button id="size" aria-pressed="false" aria-label="Larger article text" title="Larger text">Aa</button>' : ""}<button id="theme" aria-label="Switch colour theme"></button></div><div class="progress"></div></div><main>${contents}</main><footer><a href="/">Shovit.</a><a href="#top">Back to top ↑</a></footer></body></html>`;
 }
 export default function insights() {
   const build = () => {

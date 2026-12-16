@@ -385,7 +385,7 @@ footer {
   .print img {
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .story-link:hover:not([data-story="purchase-order-assurance"], [data-story="regulatory-gap-assessment"]) img {
+  .story-link:hover img {
     transform: scale(1.045);
   }
   header,
@@ -468,24 +468,6 @@ footer {
   }
 }
 
-[data-story="one-model-five-risks"] {
-  --a: #b7a6ff;
-  --b: #7bcfff;
-  --wash: #a78bfa10;
-}
-[data-story="security-and-innovation"] {
-  --a: #ffaf72;
-  --b: #ff958f;
-  --wash: #ff976b0d;
-}
-.light [data-story="one-model-five-risks"] {
-  --a: #5e42b0;
-  --b: #215caa;
-}
-.light [data-story="security-and-innovation"] {
-  --a: #9b411c;
-  --b: #a92f47;
-}
 body {
   --grad: linear-gradient(110deg, var(--a), var(--b));
 }
@@ -963,22 +945,6 @@ article li:before {
   }
 }
 
-[data-story="cloud-recovery-responsibility"] {
-  --a: #76ddff;
-  --b: #99baff;
-}
-.light [data-story="cloud-recovery-responsibility"] {
-  --a: #0859a0;
-  --b: #3646a1;
-}
-[data-story="the-disaster-after-disaster-recovery"] {
-  --a: #ffca78;
-  --b: #ff9881;
-}
-.light [data-story="the-disaster-after-disaster-recovery"] {
-  --a: #884307;
-  --b: #a43727;
-}
 @media (max-width: 375px) {
   .mast > div:first-child {
     gap: 9px;
@@ -989,4 +955,15 @@ article li:before {
   #size {
     margin-right: 0;
   }
+}
+
+[data-story]:not([data-story=""]) {
+  --a: var(--story-a);
+  --b: var(--story-b);
+  --wash: color-mix(in srgb, var(--a) 6%, transparent);
+  --grad: linear-gradient(110deg, var(--a), var(--b));
+}
+.light [data-story]:not([data-story=""]) {
+  --a: var(--light-a);
+  --b: var(--light-b);
 }

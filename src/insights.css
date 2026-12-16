@@ -89,8 +89,8 @@
       transform 0.6s var(--ease),
       color 0.24s;
   }
-  .latest a:hover:not([data-story="purchase-order-assurance"], [data-story="regulatory-gap-assessment"]) img {
-    transform: scale(1.055);
+  .latest a:hover img {
+    transform: scale(1.045);
   }
 }
 @media (min-width: 940px) {
@@ -127,41 +127,17 @@
   }
 }
 
-.latest [data-story="one-model-five-risks"] {
-  --accent-primary: #b7a6ff;
-  --accent-secondary: #7bcfff;
-}
-.latest [data-story="security-and-innovation"] {
-  --accent-primary: #ffaf72;
-  --accent-secondary: #ff958f;
-}
-.light .latest [data-story="one-model-five-risks"] {
-  --accent-primary: #5e42b0;
-  --accent-secondary: #215caa;
-}
-.light .latest [data-story="security-and-innovation"] {
-  --accent-primary: #9b411c;
-  --accent-secondary: #a92f47;
-}
 .latest .print {
   box-shadow: 0 14px 42px -30px #05152680;
   outline: 1px solid #7cd1f730;
   outline-offset: -1px;
 }
 
-.latest [data-story="cloud-recovery-responsibility"] {
-  --accent-primary: #76ddff;
-  --accent-secondary: #99baff;
+.latest .story-link {
+  --accent-primary: var(--story-a);
+  --accent-secondary: var(--story-b);
 }
-.light .latest [data-story="cloud-recovery-responsibility"] {
-  --accent-primary: #0859a0;
-  --accent-secondary: #3646a1;
-}
-.latest [data-story="the-disaster-after-disaster-recovery"] {
-  --accent-primary: #ffca78;
-  --accent-secondary: #ff9881;
-}
-.light .latest [data-story="the-disaster-after-disaster-recovery"] {
-  --accent-primary: #884307;
-  --accent-secondary: #a43727;
+.light .latest .story-link {
+  --accent-primary: var(--light-a);
+  --accent-secondary: var(--light-b);
 }

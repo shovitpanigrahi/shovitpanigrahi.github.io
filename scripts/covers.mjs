@@ -1,30 +1,60 @@
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
+// Cover endpoints followed by the two light-theme text colours.
+const editions = new Map([
+  ["the-expiry-date-of-trust", [0, "#4effbc", "#09c8fc", "#006a52", "#2450a9"]],
+  ["one-model-five-risks", [1, "#b7a6ff", "#8bbcff", "#5e42b0", "#215caa"]],
+  ["security-and-innovation", [2, "#ffaf72", "#ff7771", "#9b411c", "#a92f47"]],
+  [
+    "cloud-recovery-responsibility",
+    [3, "#74e6ff", "#699cff", "#0859a0", "#3646a1"],
+  ],
+  [
+    "the-disaster-after-disaster-recovery",
+    [4, "#ffdd83", "#ff9567", "#884307", "#a43727"],
+  ],
+  ["purchase-order-assurance", [5, "#c1fa79", "#44e09b", "#41650c", "#006045"]],
+  [
+    "regulatory-gap-assessment",
+    [6, "#ff9cc9", "#df83ff", "#982561", "#71329d"],
+  ],
+]);
+
+export function edition(slug) {
+  // The permanent slug keeps generated artwork stable when posts are reordered.
+  const seed = [...slug].reduce(
+    (n, c) => (Math.imul(n, 31) + c.charCodeAt(0)) >>> 0,
+    0,
+  );
+  const hue = (seed % 3600) / 10;
+  const [kind, a, b, lightA, lightB] = editions.get(slug) ?? [
+    7,
+    `hsl(${hue},90%,75%)`,
+    `hsl(${hue + 42},88%,71%)`,
+    `hsl(${hue},70%,27%)`,
+    `hsl(${hue + 42},70%,27%)`,
+  ];
+  return {
+    kind,
+    a,
+    b,
+    seed,
+    style: `--story-a:${a};--story-b:${b};--light-a:${lightA};--light-b:${lightB}`,
+  };
+}
+
+function generatedArt(seed) {
+  const lobes = 3 + (seed % 6);
+  const radius = 85 + (seed % 28);
+  return repeat(
+    lobes,
+    (i) => `<g transform="rotate(${(360 * i) / lobes})">
+    ${repeat(12, (j) => `<ellipse cy="-${radius}" rx="${16 + j * 5}" ry="${198 - radius}" transform="rotate(${j * (1 + (seed % 4))})" opacity=".62"/>`)}
+    <circle cy="-198" r="6" fill="white"/></g>`,
+  );
+}
+
 export function cover(slug) {
-  const kind =
-    slug === "the-expiry-date-of-trust"
-      ? 0
-      : slug === "one-model-five-risks"
-        ? 1
-        : slug === "security-and-innovation"
-          ? 2
-          : slug === "cloud-recovery-responsibility"
-            ? 3
-            : slug === "the-disaster-after-disaster-recovery"
-              ? 4
-              : slug === "purchase-order-assurance"
-                ? 5
-                : slug === "regulatory-gap-assessment"
-                  ? 6
-                  : slug.length % 3;
-  const [a, b] = [
-    ["#4effbc", "#09c8fc"],
-    ["#8bbcff", "#be8aff"],
-    ["#ffb261", "#ff7671"],
-    ["#74e6ff", "#518cff"],
-    ["#ffdd83", "#ff8467"],
-    ["#58f6c8", "#43abff"],
-    ["#e1afff", "#61d5ff"],
-  ][kind];
+  const { kind, a, b, seed } = edition(slug);
   const art = [
     () => `<circle r="211" stroke-dasharray="1 7"/>${repeat(60, (i) => `<path transform="rotate(${6 * i})" d="M0 -193V-${i % 5 ? 185 : 170}" stroke-width="${i % 5 ? 1 : 3}"/>`)}
  ${repeat(34, (i) => `<ellipse rx="${40 + i * 3.6}" ry="152" transform="rotate(${i * 4})" opacity=".48"/>`)}
@@ -39,6 +69,7 @@ export function cover(slug) {
       `<g>${repeat(4, (i) => `<circle r="${90 + i * 30}" stroke-width="13" opacity=".15"/><circle r="${90 + i * 30}" stroke-width="13" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="${[33, 50, 58, 97][i]} 100"/>`)}<path d="M-260 0H-48l19 -28 24 69 23 -98 24 57H260" stroke="white" stroke-width="3"/><circle r="6" cx="260" fill="white"/></g>`,
     purchaseOrder,
     regulatoryRoadmap,
+    () => generatedArt(seed),
   ][kind]();
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs>
  <radialGradient id="bg"><stop stop-color="${b}" stop-opacity=".23"/><stop offset="1" stop-color="#05111e" stop-opacity="0"/></radialGradient>
@@ -48,7 +79,7 @@ export function cover(slug) {
  <g transform="translate(480 270)" stroke="url(#g)" stroke-width="1.4" fill="none">
  <circle r="300" opacity=".22"/><circle r="395" opacity=".12"/><path opacity=".3" d="M-480 0H480M0 -270V270"/>
  ${repeat(4, (i) => `<path transform="scale(${i % 2 ? 1 : -1} ${i > 1 ? 1 : -1})" d="M395 201h22m-11 -11v22"/>`)}
- ${art}${kind < 5 ? '<g class="signal"><path stroke-dasharray="55 1370" stroke-width="2.5" d="M0 -228a228 228 0 1 1 -.1 0"/><circle cy="-228" r="4" fill="white"/></g><style>@media(prefers-reduced-motion:no-preference){.signal{animation:orbit 22s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}}</style>' : ""}</g></svg>`;
+ ${art}<g class="signal"><path stroke-dasharray="55 1370" stroke-width="2.5" d="M0 -228a228 228 0 1 1 -.1 0"/><circle cy="-228" r="4" fill="white"/></g><style>@media(prefers-reduced-motion:no-preference){.signal{animation:orbit 22s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}}</style></g></svg>`;
 }
 
 function purchaseOrder() {
@@ -60,7 +91,7 @@ function purchaseOrder() {
   return `${stream}
     ${repeat(9, (i) => `<ellipse cx="${(i - 4) * 9}" rx="41" ry="${178 - Math.abs(i - 4) * 22}" opacity=".64"/>`)}
     <path d="M-325 0H0C125 0 185-110 305-110" stroke="white" stroke-width="3"/>
-    <path d="M0 0H305" stroke="#c3edfa" stroke-width="3" stroke-dasharray="7 9"/>
+    <path d="M0 0H305" stroke="url(#g)" stroke-width="3" stroke-dasharray="7 9"/>
     <circle cx="305" r="9" stroke-width="3"/><circle cx="305" cy="-110" r="9" fill="white"/>
     <circle r="11" fill="white"/>`;
 }
