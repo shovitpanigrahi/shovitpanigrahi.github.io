@@ -52,58 +52,33 @@ export function cover(slug) {
 }
 
 function purchaseOrder() {
-  const document = (x, color, title, sku, icon) => `
-    <g transform="translate(${x} 0)" stroke="${color}">
-      <path d="M-128 172V-150H88L128-110V172Z" fill="${color}" opacity=".1"/>
-      <path d="M-128 156V-164H88L128-124V156Z" fill="#0a2133" stroke-width="3"/>
-      <path d="M88-164V-124H128" fill="${color}" fill-opacity=".3"/>
-      <g transform="translate(0 -96)" stroke-width="5">${icon}</g>
-      <text y="-30" font-size="23" fill="#ecf9ff" stroke="none">${title}</text>
-      <rect x="-116" y="-10" width="232" height="50" rx="6" fill="${color}" fill-opacity=".09"/>
-      <text y="23" fill="${color}" stroke="none" font-size="22">${sku}</text>
-      <path d="M-94 70H94M-94 87H40" opacity=".42" stroke-width="5"/>
-      ${repeat(29, (i) => `<path d="M${i * 5 - 70} 110v22" stroke-width="${1 + ((i * 7) % 4)}"/>`)}
-    </g>`;
-  return `<g text-anchor="middle" font-family="monospace" font-weight="bold" stroke-linejoin="round">
-    ${document(-190, "#58f6c8", "ASSESSED", "ANALYTICS-STD", '<path d="M0-37L32-25V-5Q32 21 0 38Q-32 21-32-5V-25Z M-15-2L-4 10 17-13"/>')}
-    ${document(190, "#69cfff", "ORDERED", "ANALYTICS-ENT-AI", '<path d="M-41-32H-29L-18 13H24L36-19H-25M-11 27h1M19 27h1" stroke-linecap="round"/><path d="M-13 27h1m30 0h1" stroke-width="11" stroke-linecap="round"/>')}
-    <g stroke="#ffbd75" stroke-linecap="round">
-      <path d="M0-181V181" stroke-dasharray="3 10"/>
-      <circle cy="15" r="46" fill="#ffb664" opacity=".12"/>
-      <circle cy="15" r="37" fill="#261f22" stroke-width="3"/>
-      <path d="M-16 8H16M-16 22H16M11-5L-11 35" stroke-width="5"/>
-    </g></g>`;
+  return `<g transform="rotate(-15)">
+    ${repeat(
+      2,
+      (
+        side,
+      ) => `<g transform="scale(1 ${side ? -1 : 1})" stroke="${side ? "#43abff" : "#58f6c8"}">
+      ${repeat(24, (i) => `<path opacity=".62" d="M-610 ${i * 4 - 46} C-310 ${i * 8 - 92} -225 ${174 - i * 6} -112 0 S50 ${-235 + i * 10} 170 -100 S360 ${i * 6 - 140} 610 -90"/>`)}
+      <circle cx="170" cy="-100" r="19"/><circle cx="170" cy="-100" r="7" fill="#f4ffff"/>
+    </g>`,
+    )}
+    <path d="M170 -80V80" stroke-dasharray="2 7"/>
+    <circle cx="-112" r="8" fill="white"/>
+  </g>`;
 }
 function regulatoryRoadmap() {
-  return `<g stroke-linecap="round" stroke-linejoin="round">
-    <g transform="translate(-193 0)" stroke-width="3">
-      <rect x="-108" y="-135" width="216" height="282" rx="20" fill="#141f39"/>
-      <rect x="-53" y="-155" width="106" height="42" rx="12" fill="#352f55" stroke="#dec1ff"/>
-      ${repeat(
-        4,
-        (i) => `<g transform="translate(-66 ${i * 56 - 71})">
-        <rect x="-14" y="-14" width="28" height="28" rx="6" stroke="${i === 2 ? "#ffbc77" : "#c8afff"}"/>
-        ${i === 2 ? "" : '<path d="M35-6H135M35 7H101" opacity=".65" stroke-width="5"/>'}
-        ${i === 2 ? '<path d="M0-7V1M0 7v.5" stroke="#ffbc77" stroke-width="4"/>' : '<path d="M-7 0L-1 6 9-7" stroke="#ddceff"/>'}
-      </g>`,
-      )}
-    </g>
-    <path id="route" d="M-231 41H-64Q-28 41-28 78V90Q-28 132 14 132H191A53 53 0 0 0 191 26H100A58 58 0 0 1 100-90H236"/>
-    <use href="#route" stroke-width="24" opacity=".18"/>
-    <use href="#route" stroke-width="4" stroke-dasharray="6 11" class="flow"/>
-    ${[
-      [20, 132],
-      [244, 79],
-      [42, -32],
-      [236, -90],
-    ]
-      .map(
-        ([x, y]) =>
-          `<g transform="translate(${x} ${y})"><circle r="23" fill="#10243b" stroke-width="3"/><path d="M-9 0l6 7L10-7" stroke="#ebfaff" stroke-width="4"/></g>`,
-      )
-      .join("")}
-    <path d="M236-113V-195" stroke="#e6faff" stroke-width="4"/>
-    <path d="M238-195Q256-206 277-195T319-195V-144Q298-133 277-144T238-144Z" stroke="#63ecff" fill="#63ecff" fill-opacity=".5"/>
-    <style>@media(prefers-reduced-motion:no-preference){.flow{animation:trace 4s linear infinite}@keyframes trace{to{stroke-dashoffset:-68}}}</style>
+  return `<g transform="rotate(32)">
+    ${repeat(
+      2,
+      (side) => `<g transform="rotate(${180 * side}) translate(-22 24)">
+      ${repeat(22, (i) => {
+        const r = 43 + i * 7;
+        return `<path d="M0 -${r} A${r} ${r} 0 0 0 0 ${r}" opacity="${i % 5 ? 0.56 : 1}" stroke-width="${i % 5 ? 1.5 : 3}"/>`;
+      })}
+      <path d="M0 -190V190" stroke-dasharray="1 6"/>
+    </g>`,
+    )}
+    <path d="M-22 186L22 -186" stroke="white" stroke-width="3"/>
+    ${repeat(3, (i) => `<g transform="translate(${22 * i - 22} ${186 - i * 186})"><circle r="16" fill="#101d35" stroke-width="2"/><circle r="6" fill="white"/></g>`)}
   </g>`;
 }
