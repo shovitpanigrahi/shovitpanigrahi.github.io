@@ -31,6 +31,13 @@ try {
     assert(
       await page.evaluate(() => {
         const heading = document.querySelector("h1");
+        const accent = document.querySelector(".headline:last-child");
+        if (
+          !getComputedStyle(accent).fontFamily.includes("Instrument Serif") ||
+          document.querySelector(".intro .name").textContent.trim() !==
+            "I am Shovit."
+        )
+          return false;
         const line = parseFloat(getComputedStyle(heading).lineHeight);
         return (
           Array.from(document.fonts).some(
@@ -396,6 +403,22 @@ try {
     await reader.goto(url);
     await reader.click(".all-posts");
     await reader.waitForSelector(".catalog");
+    await reader.click(".writing summary");
+    assert(await reader.isVisible(".writing-grid aside"));
+    await reader.click(".writing summary");
+    for (const button of await reader
+      .locator(".topics button[data-topic]:not([data-topic=''])")
+      .all()) {
+      await button.click();
+      const visible = await reader
+        .locator(".catalog a:visible")
+        .evaluateAll((links) => links.map((a) => a.dataset.topic));
+      assert.deepEqual(
+        [...new Set(visible)],
+        [await button.getAttribute("data-topic")],
+      );
+    }
+    await reader.click('.topics button[data-topic=""]');
     const articles = await reader
       .locator(".catalog a")
       .evaluateAll((links) => links.map((a) => a.href));

@@ -214,7 +214,7 @@ export function Hero({ light, toggle }: Props) {
           ))}
         </h1>
         <div className="name">
-          Hey, I'm <span>Shovit Panigrahi.</span>
+          I am <span>Shovit.</span>
         </div>
         <p>{introCopy}</p>
       </div>
