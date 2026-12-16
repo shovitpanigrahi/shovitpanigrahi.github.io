@@ -52,33 +52,44 @@ export function cover(slug) {
 }
 
 function purchaseOrder() {
-  return `<g transform="rotate(-15)">
-    ${repeat(
-      2,
-      (
-        side,
-      ) => `<g transform="scale(1 ${side ? -1 : 1})" stroke="${side ? "#43abff" : "#58f6c8"}">
-      ${repeat(24, (i) => `<path opacity=".62" d="M-610 ${i * 4 - 46} C-310 ${i * 8 - 92} -225 ${174 - i * 6} -112 0 S50 ${-235 + i * 10} 170 -100 S360 ${i * 6 - 140} 610 -90"/>`)}
-      <circle cx="170" cy="-100" r="19"/><circle cx="170" cy="-100" r="7" fill="#f4ffff"/>
-    </g>`,
-    )}
-    <path d="M170 -80V80" stroke-dasharray="2 7"/>
-    <circle cx="-112" r="8" fill="white"/>
+  const bars = (changed) =>
+    repeat(5, (group) => {
+      const mismatch = changed && group === 2;
+      const color = ["#58f6c8", "#52e8d7", "#4adbe8", "#46c4fa", "#43abff"][
+        group
+      ];
+      const widths = mismatch ? [11, 3, 9, 4, 3, 12] : [3, 8, 4, 9, 3, 6, 4, 8];
+      return `<g transform="translate(${group * 90 - 180} 0)" stroke="${mismatch ? "#ffbc70" : color}">
+      ${repeat(widths.length, (i) => `<path d="M${(i - (widths.length - 1) / 2) * (mismatch ? 14 : 10)} 17v${i % 3 === 0 ? 112 : 100}" stroke-width="${widths[(i + group) % widths.length]}"/>`)}
+    </g>`;
+    });
+  return `<g transform="rotate(-10)">
+    <g transform="scale(1 -1)" opacity=".72">${bars(false)}</g>${bars(true)}
+    <path d="M-250-105v-52h52M198-157h52v52M250 105v52h-52M-198 157h-52v-52" stroke-width="3"/>
+    <path d="M-302 0H-48L-25-27 0 32 25-27 48 0H302" stroke="#f3ffff" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-43 137v12h86v-12" stroke="#ffbc70" stroke-width="4"/>
+    <circle cx="-302" r="6" fill="white"/><circle cx="302" r="6" fill="white"/>
   </g>`;
 }
 function regulatoryRoadmap() {
-  return `<g transform="rotate(32)">
+  return `<g transform="rotate(-20)" stroke-linejoin="round">
     ${repeat(
       2,
-      (side) => `<g transform="rotate(${180 * side}) translate(-22 24)">
-      ${repeat(22, (i) => {
-        const r = 43 + i * 7;
-        return `<path d="M0 -${r} A${r} ${r} 0 0 0 0 ${r}" opacity="${i % 5 ? 0.56 : 1}" stroke-width="${i % 5 ? 1.5 : 3}"/>`;
-      })}
-      <path d="M0 -190V190" stroke-dasharray="1 6"/>
+      (side) => `<g transform="scale(${side ? -1 : 1} 1)">
+      ${repeat(18, (i) => `<path d="M-600 ${i * 12 - 102}H-180L-142 ${i * 12 - 85}" opacity="${0.18 + i * 0.031}"/>`)}
+      ${repeat(12, (i) => `<path d="M${-180 - i * 26} -102v204" opacity=".32"/>`)}
+      ${repeat(9, (i) => `<path d="M-600 ${102 + i * 9}H-180l38 17" opacity="${0.52 - i * 0.055}"/>`)}<path d="M-142-85V191M-142 119l-38-17H-600" stroke-width="2"/>
     </g>`,
     )}
-    <path d="M-22 186L22 -186" stroke="white" stroke-width="3"/>
-    ${repeat(3, (i) => `<g transform="translate(${22 * i - 22} ${186 - i * 186})"><circle r="16" fill="#101d35" stroke-width="2"/><circle r="6" fill="white"/></g>`)}
+    ${repeat(
+      6,
+      (i) => `<g transform="translate(${(i - 2.5) * 47} 0)">
+      <path d="M-19 39v12h38V39" fill="#1c3755"/>
+      <rect x="-19" y="-39" width="38" height="78" rx="3" fill="#112337" stroke-width="2"/>
+      <rect x="-19" y="-39" width="38" height="78" rx="3" fill="${["#ddafff", "#cbafff", "#b5baff", "#92d2ff", "#71ddff", "#58eaff"][i]}" opacity="${0.18 + i * 0.12}"/>
+    </g>`,
+    )}
+    <path d="M-270 0H270l-21-16m21 16-21 16" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="-270" r="7" fill="white"/>
   </g>`;
 }
