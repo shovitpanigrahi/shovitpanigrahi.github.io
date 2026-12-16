@@ -48,60 +48,38 @@ export function cover(slug) {
  <g transform="translate(480 270)" stroke="url(#g)" stroke-width="1.4" fill="none">
  <circle r="300" opacity=".22"/><circle r="395" opacity=".12"/><path opacity=".3" d="M-480 0H480M0 -270V270"/>
  ${repeat(4, (i) => `<path transform="scale(${i % 2 ? 1 : -1} ${i > 1 ? 1 : -1})" d="M395 201h22m-11 -11v22"/>`)}
- ${art}<g class="signal"><path stroke-dasharray="55 1370" stroke-width="2.5" d="M0 -228a228 228 0 1 1 -.1 0"/><circle cy="-228" r="4" fill="white"/></g></g><style>@media(prefers-reduced-motion:no-preference){.signal{animation:orbit 22s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}}</style></svg>`;
+ ${art}${kind < 5 ? '<g class="signal"><path stroke-dasharray="55 1370" stroke-width="2.5" d="M0 -228a228 228 0 1 1 -.1 0"/><circle cy="-228" r="4" fill="white"/></g><style>@media(prefers-reduced-motion:no-preference){.signal{animation:orbit 22s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}}</style>' : ""}</g></svg>`;
 }
 
 function purchaseOrder() {
-  const sphere = (
-    x,
-    colour,
-    angle,
-  ) => `<g transform="translate(${x} 0)" stroke="${colour}">
-    <circle r="154" stroke-width="2.6"/>
-    <g transform="rotate(${angle})"><use href="#mesh" class="${x < 0 ? "left" : "right"}"/></g>
-    <circle r="6" fill="white"/>
-  </g>`;
-  return `<defs>
-    <g id="mesh" opacity=".74">
-      ${repeat(18, (i) => `<ellipse rx="${(154 * Math.sin(((i + 1) * Math.PI) / 38)).toFixed(1)}" ry="154"/>`)}
-      ${repeat(15, (i) => `<path d="M-154 0H154" opacity=".44" transform="rotate(${12 * i})"/>`)}
-    </g>
-    <clipPath id="lens"><circle cx="92" r="154"/></clipPath>
-  </defs>
-  <g transform="rotate(-16)">
-    ${sphere(-92, "#39f5b9", 29)}${sphere(92, "#36cfff", -29)}
-    <g clip-path="url(#lens)"><circle cx="-92" r="154" fill="#feac42" fill-opacity=".3"/></g>
-    <path d="M0-123.5A154 154 0 0 1 0 123.5A154 154 0 0 1 0-123.5Z" stroke="#ffc479" stroke-width="3"/>
-    ${repeat(2, (i) => `<circle cy="${i ? 123.5 : -123.5}" r="7" fill="white" stroke="#ffc479"/>`)}
-  </g>
-  <style>@media(prefers-reduced-motion:no-preference){.left,.right{animation:orbit 60s linear infinite}.right{animation-direction:reverse}}</style>`;
+  const stream = repeat(35, (i) => {
+    const t = (i - 17) / 17;
+    const y = i < 17 ? -100 + (i - 8) * 6 : 100 + (i - 26) * 6;
+    return `<path d="M-540 ${t * 72} C-260 ${-t * 84} -192 ${t * 154} 0 ${t * 8} C145 ${t * 8} 225 ${y * 1.65} 540 ${y}" opacity=".68"/>`;
+  });
+  return `${stream}
+    ${repeat(9, (i) => `<ellipse cx="${(i - 4) * 9}" rx="41" ry="${178 - Math.abs(i - 4) * 22}" opacity=".64"/>`)}
+    <path d="M-325 0H0C125 0 185-110 305-110" stroke="white" stroke-width="3"/>
+    <path d="M0 0H305" stroke="#c3edfa" stroke-width="3" stroke-dasharray="7 9"/>
+    <circle cx="305" r="9" stroke-width="3"/><circle cx="305" cy="-110" r="9" fill="white"/>
+    <circle r="11" fill="white"/>`;
 }
 function regulatoryRoadmap() {
-  return `<g transform="rotate(-42)">
-    ${repeat(6, (i) => {
-      const r = 48 + i * 29,
-        angle = [-108, 74, -64, 125, -144, 45][i];
-      const color = [
-        "#e6bcff",
-        "#cf97ff",
-        "#b384ff",
-        "#8d94ff",
-        "#69baff",
-        "#51deff",
-      ][i];
-      return `<g stroke="${color}">
-        <circle r="${r}" opacity=".2"/>
-        <g class="band" style="--angle:${angle}deg" transform="rotate(${angle})">
-          <g transform="rotate(13)">
-            <circle r="${r}" pathLength="360" stroke-dasharray="334 26" stroke-width="5"/>
-            <circle r="${r + 7}" pathLength="360" stroke-dasharray="334 26" opacity=".65"/>
-            <circle cx="${r}" r="4.6" fill="white"/>
-          </g>
-        </g></g>`;
-    })}
-    <path d="M0 0H221" stroke="#aabaff" stroke-width="14" opacity=".2"/>
-    <path d="M0 0H221" stroke="white" stroke-width="3"/>
-    <circle r="13" fill="#e8cbff"/><circle cx="221" r="8" fill="white"/>
-  </g>
-  <style>@media(prefers-reduced-motion:no-preference){.band{animation:align 16s ease-in-out infinite}@keyframes align{0%,100%{transform:rotate(var(--angle))}45%,55%{transform:rotate(0deg)}}}</style>`;
+  const polygon = (values) =>
+    values
+      .map(
+        (r, i) =>
+          Math.round(r * Math.sin((i * Math.PI) / 3)) +
+          "," +
+          Math.round(-r * Math.cos((i * Math.PI) / 3)),
+      )
+      .join(" ");
+  const profile = [170, 78, 147, 105, 180, 122];
+  return `<circle r="213" stroke-dasharray="2 9" stroke-width="4"/>
+    ${repeat(6, (i) => `<g transform="rotate(${60 * i})"><path d="M0 0V-198" opacity=".38"/><circle cy="-198" r="6" fill="white"/></g>`)}
+    <polygon points="${polygon(profile.map(() => 198))}" stroke-width="3"/>
+    ${repeat(21, (i) => `<polygon points="${polygon(profile.map((r) => (r * (i + 1)) / 21))}" opacity=".65" transform="rotate(${(20 - i) * 2.5})"/>`)}
+    <polygon points="${polygon(profile)}" stroke-width="4" fill="url(#g)" fill-opacity=".17"/>
+    <g transform="rotate(60)"><path d="M0-78V-198" stroke="white" stroke-width="4"/><circle cy="-78" r="10" fill="white"/><circle cy="-198" r="19" stroke="white" stroke-width="2"/></g>
+    <circle r="8" fill="#fff"/>`;
 }

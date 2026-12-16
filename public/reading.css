@@ -385,7 +385,7 @@ footer {
   .print img {
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .story-link:hover img {
+  .story-link:hover:not([data-story="purchase-order-assurance"], [data-story="regulatory-gap-assessment"]) img {
     transform: scale(1.045);
   }
   header,
